@@ -29,7 +29,7 @@ export const libroEN = {
   isbn: '978-980-19-0385-7',
   compra: [
     { tienda: 'Amazon (paperback)', url: '' },
-    { tienda: 'Amazon Kindle', url: '' },
+    { tienda: 'Amazon Kindle', url: 'https://www.amazon.com/dp/B0HP1PCSKT' },
     { tienda: 'Google Play Books', url: '' },
   ],
 };
