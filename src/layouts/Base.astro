@@ -55,6 +55,8 @@ const activo = (href: string) => (href === '/' || href === '/en' ? ruta === href
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
     <link rel="alternate" hreflang={en ? 'es' : 'en'} href={new URL(alterna, Astro.site)} />
     <slot name="head" />
+    <!-- Estadísticas de visitas (GoatCounter: sin cookies, sin datos personales) -->
+    <script is:inline data-goatcounter="https://mariadenisse.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <a class="saltar" href="#contenido">{en ? 'Skip to content' : 'Saltar al contenido'}</a>
