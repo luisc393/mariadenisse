@@ -1,0 +1,104 @@
+---
+// Página de inicio, igual en los dos idiomas. Los textos están aquí abajo.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import TarjetaArticulo from './TarjetaArticulo.astro';
+import TarjetaArticleEN from './TarjetaArticleEN.astro';
+import { libroES, libroEN, temas, slugTema } from '../data/sitio';
+import { temasEN } from '../data/i18n';
+import { articlesEN } from '../data/articulosEN';
+import retrato from '../assets/maria-denisse-jardin.jpg';
+import portadaES from '../assets/portada-es.jpg';
+import portadaEN from '../assets/cover-en.jpg';
+import avila from '../assets/avila.jpg';
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const libro = en ? libroEN : libroES;
+const elegidos = ['nuestra-mision-esta-aqui', 'podemos-los-venezolanos-ser-felices', 'no-se-vayan'];
+const todos = await getCollection('articulos');
+const articles = await articlesEN();
+const total = en ? articles.length : todos.length;
+const cuenta = (t: string) => (en ? articles.map((a) => a.es) : todos).filter((a) => a.data.tema === t).length;
+const compra = libro.compra.filter((c) => c.url);
+const archivo = en ? '/en/articles' : '/articulos';
+const paginaLibro = en ? '/en/book' : '/libro';
+---
+<Base lang={lang}>
+  <section class="hero">
+    <div class="hero-texto">
+      <h1><span>María Denisse</span> <span class="apellido">Fanianos de Capriles</span></h1>
+      <p class="oficio">{en ? 'Journalist, writer and columnist' : 'Periodista, escritora y columnista'}</p>
+      {en ? (
+        <p class="intro">For several years she wrote a weekly column in the Venezuelan newspaper <em>El Universal</em> about the daily life of Venezuelans: family, faith, those who leave and those who stay. Her columns are gathered here.</p>
+      ) : (
+        <p class="intro">Durante varios años escribió cada semana en el diario <em>El Universal</em> sobre la vida diaria de los venezolanos: la familia, la fe, los que se van y los que se quedan. Aquí están reunidas sus columnas.</p>
+      )}
+      <div class="botones">
+        <a class="boton" href={archivo}>{en ? 'Read her articles' : 'Leer sus artículos'}</a>
+        <a class="boton secundario" href={paginaLibro}>{en ? 'Discover the book' : 'Conocer el libro'}</a>
+      </div>
+    </div>
+    <Image src={retrato} alt="María Denisse Fanianos de Capriles" widths={[480, 768, 1122]} sizes="(max-width: 860px) 100vw, 48vw" quality={86} class="hero-foto" loading="eager" fetchpriority="high" />
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="encabezado">
+        <h2>{en ? 'Three columns to get to know her' : 'Tres columnas para conocerla'}</h2>
+        <p><a class="mas" href={archivo}>{en ? `See all ${total} articles` : `Ver los ${total} artículos`}</a></p>
+      </div>
+      <ul class="tres">
+        {elegidos.map((id) => {
+          if (en) { const a = articles.find((x) => x.id === id); return a && <TarjetaArticleEN article={a} largo={330} mostrarTema={false} />; }
+          const a = todos.find((x) => x.id === id); return a && <TarjetaArticulo articulo={a} largo={330} mostrarTema={false} />;
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="avila">
+    <Image src={avila} alt="" widths={[860, 1708]} sizes="100vw" class="fondo" />
+    <div class="contenedor">
+      <div class="texto-libro">
+        <h2>{libro.titulo}</h2>
+        <p class="oficio">{libro.subtitulo}</p>
+        {en ? (
+          <p>A selection of her <em>El Universal</em> columns from 2011 to 2015, arranged in eight chapters. A book about joy, solidarity, service and hope. First published in Spanish as <a href="/libro" lang="es"><em>¿Se puede ser feliz en Venezuela?</em></a></p>
+        ) : (
+          <p>Una selección de sus columnas en <em>El Universal</em> entre 2011 y 2015, ordenada en ocho capítulos. Un libro sobre la alegría, la solidaridad, el servicio y la esperanza. También disponible en inglés: <a href="/en/book"><em>Can You Be Happy in Venezuela?</em></a></p>
+        )}
+        <div class="botones">
+          <a class="boton" href={paginaLibro}>{en ? 'See the book' : 'Ver el libro'}</a>
+          {compra.map((c) => <a class="boton secundario" href={c.url} target="_blank" rel="noopener">{c.tienda}</a>)}
+        </div>
+      </div>
+      <a class="tapa" href={paginaLibro}>
+        <Image src={en ? portadaEN : portadaES} alt={en ? `Cover of ${libro.titulo}` : `Portada del libro ${libro.titulo}`} widths={[380, 760]} sizes="(max-width: 860px) 270px, 380px" />
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="encabezado"><h2>{en ? 'Read by topic' : 'Leer por tema'}</h2></div>
+      <ul class="temas">
+        {temas.map((t) => <li><a href={`${archivo}?tema=${slugTema(t)}`}>{en ? temasEN[t] : t} <small>{cuenta(t)} {en ? 'articles' : 'artículos'}</small></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cita seccion">
+    <div class="contenedor">
+      <blockquote>{en ? '“Living here is really hard, but I say it is also wonderful.”' : '«Vivir aquí es realmente fuerte, pero yo digo que también es maravilloso»'}</blockquote>
+      <div>
+        {en ? (
+          <><p>From “Our Mission Is Here”, her column of January 5, 2011. María Denisse is, above all, a wife and the mother of six children.</p><p><a class="mas" href="/en/about">Read her story</a></p></>
+        ) : (
+          <><p>De «Nuestra misión está aquí», su columna del 5 de enero de 2011. María Denisse es, por encima de todo, esposa y madre de seis hijos.</p><p><a class="mas" href="/sobre-ella">Conocer su historia</a></p></>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

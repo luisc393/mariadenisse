@@ -20,11 +20,12 @@ const resumen = (articulo.body ?? '').replace(/\\([*_.#])/g, '$1').split(/\n\s*\
 ---
 <Base titulo={d.title} descripcion={resumen} alterna={enIngles ? `/en/articles/${articulo.id}` : '/en/articles'}>
   <article>
-    <header class="cabeza-articulo lectura">
-      <p class="etiqueta">{d.tema ? <a href={`/articulos?tema=${slugTema(d.tema)}`}>{d.tema}</a> : 'Artículo'}</p>
+    <header class="cabeza-articulo">
+      <div class="lectura">
+      <p class="oficio">{d.tema ? <a href={`/articulos?tema=${slugTema(d.tema)}`}>{d.tema}</a> : 'Artículo'}</p>
       <h1>{d.title}</h1>
-      <p class="meta">María Denisse Fanianos de Capriles · {[d.medio, fechaArticulo(d)].filter(Boolean).join(', ')}</p>
-      <hr class="linea" />
+      <p class="meta">{[d.medio, fechaArticulo(d)].filter(Boolean).join(', ')}</p>
+    </div>
     </header>
     <div class="lectura articulo">
       <Content />
@@ -44,14 +45,3 @@ const resumen = (articulo.body ?? '').replace(/\\([*_.#])/g, '$1').split(/\n\s*\
     </footer>
   </article>
 </Base>
-
-<style>
-  .etiqueta a { color: var(--oro); text-decoration: none; }
-  .pie-articulo { margin-top: 24px; }
-  .caja-libro { background: var(--blanco); border: 1px solid var(--borde); border-left: 3px solid var(--oro); padding: 14px 18px; }
-  .navegacion { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0 16px; border-top: 1px solid var(--borde); padding-top: 20px; }
-  .navegacion a { text-decoration: none; font-family: var(--serif); font-size: 1.05rem; }
-  .navegacion small { display: block; font-family: var(--sans); color: var(--gris); font-size: .8rem; margin-bottom: 2px; }
-  .navegacion .der { text-align: right; }
-  @media (max-width: 560px) { .navegacion { grid-template-columns: 1fr; } .navegacion .der { text-align: left; } }
-</style>

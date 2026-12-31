@@ -2,15 +2,15 @@
 import type { ArticleEN } from '../data/articulosEN';
 import { fechaEN, temasEN } from '../data/i18n';
 
-interface Props { article: ArticleEN; mostrarTema?: boolean }
-const { article, mostrarTema = true } = Astro.props;
+interface Props { article: ArticleEN; mostrarTema?: boolean; largo?: number }
+const { article, mostrarTema = true, largo = 220 } = Astro.props;
 const d = article.es.data;
 const tema = d.tema ? temasEN[d.tema] : '';
-const texto = (article.en.body ?? '').replace(/\\([*_.#])/g, '$1').replace(/_/g, '').split(/\n\s*\n/)[0] ?? '';
-const extracto = texto.length > 220 ? texto.slice(0, 220).replace(/\s+\S*$/, '') + '…' : texto;
+const texto = (article.en.body ?? '').replace(/\\([*_.#])/g, '$1').replace(/_/g, '').split(/\n\s*\n/).slice(0, largo > 220 ? 3 : 1).join(' ').trim();
+const extracto = texto.length > largo ? texto.slice(0, largo).replace(/\s+\S*$/, '') + '…' : texto;
 ---
 <li class="tarjeta" data-anio={d.date.getUTCFullYear()} data-tema={tema}>
-  <p class="meta">{[fechaEN(d), d.medio].filter(Boolean).join(' · ')}{mostrarTema && tema ? ` · ${tema}` : ''}</p>
+  <p class="meta"><span>{fechaEN(d)}</span> {d.medio && <span>{d.medio}</span>} {mostrarTema && tema && <span class="tema">{tema}</span>}</p>
   <h3><a href={`/en/articles/${article.id}`}>{article.en.data.title}</a></h3>
-  <p>{extracto}</p>
+  <p class="extracto">{extracto}</p>
 </li>
