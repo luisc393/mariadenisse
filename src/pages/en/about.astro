@@ -1,17 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import foto from '../../assets/maria-denisse-biblioteca.png';
+import foto from '../../assets/maria-denisse-jardin.jpg';
 ---
 <Base lang="en" titulo="About" descripcion="Biography of María Denisse Fanianos de Capriles: journalist, columnist for El Universal and ACI Prensa, author and co-founder of Fundación Entre Líneas.">
+  <header class="cabeza">
+    <div class="contenedor"><h1>About María Denisse</h1></div>
+  </header>
   <section class="seccion">
     <div class="contenedor bio-grid">
       <div>
-        <p class="etiqueta">Biography</p>
-        <h1>About María Denisse</h1>
-        <hr class="linea" />
-        <div class="texto">
-          <p class="intro">
+        <div class="prosa">
+          <p class="entrada">
             María Denisse Fanianos de Capriles is a Venezuelan journalist, writer, editor and opinion columnist.
             And, above all, a wife and the mother of six children.
           </p>
@@ -67,21 +67,9 @@ import foto from '../../assets/maria-denisse-biblioteca.png';
           </p>
         </div>
       </div>
-      <aside>
-        <Image src={foto} alt="María Denisse Fanianos de Capriles" widths={[320, 480, 640]} sizes="(max-width: 760px) 80vw, 340px" class="foto" />
+      <aside class="foto">
+        <Image src={foto} alt="María Denisse Fanianos de Capriles" widths={[420, 840]} sizes="(max-width: 860px) 90vw, 420px" quality={86} />
       </aside>
     </div>
   </section>
 </Base>
-
-<style>
-  .bio-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: start; }
-  .texto { max-width: 680px; }
-  .texto h2 { font-size: 1.45rem; margin-top: 1.6em; }
-  .foto { border-radius: 4px; position: sticky; top: 24px; box-shadow: 0 18px 40px -20px rgba(29,42,71,.45); }
-  @media (max-width: 860px) {
-    .bio-grid { grid-template-columns: 1fr; gap: 24px; }
-    aside { order: -1; max-width: 300px; }
-    .foto { position: static; }
-  }
-</style>

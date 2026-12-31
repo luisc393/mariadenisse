@@ -52,7 +52,7 @@ const activo = (href: string) => (href === '/' || href === '/en' ? ruta === href
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
     <link rel="alternate" hreflang={en ? 'es' : 'en'} href={new URL(alterna, Astro.site)} />
     <slot name="head" />
     <!-- Estadísticas de visitas (GoatCounter: sin cookies, sin datos personales) -->
@@ -63,10 +63,10 @@ const activo = (href: string) => (href === '/' || href === '/en' ? ruta === href
     <header class="cabecera">
       <div class="contenedor">
         <a class="marca" href={en ? '/en' : '/'}>
-          <small>{en ? 'Journalist and writer' : 'Periodista y escritora'}</small>
           {sitio.nombre}
         </a>
-        <nav aria-label={en ? 'Main menu' : 'Menú principal'}>
+        <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">{en ? 'Menu' : 'Menú'}</button>
+        <nav id="menu" aria-label={en ? 'Main menu' : 'Menú principal'}>
           <ul class="menu">
             {menu.map((m) => (
               <li><a href={m.href} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a></li>
@@ -84,7 +84,7 @@ const activo = (href: string) => (href === '/' || href === '/en' ? ruta === href
     <footer class="pie">
       <div class="contenedor">
         <div>
-          <h3>{sitio.nombre}</h3>
+          <h2>{sitio.nombre}</h2>
           <p>{en ? 'Journalist (Central University of Venezuela), opinion columnist, author and co-founder of Fundación Entre Líneas.' : 'Periodista egresada de la UCV, columnista de opinión, autora y cofundadora de la Fundación Entre Líneas.'}</p>
         </div>
         <div>
@@ -115,6 +115,15 @@ const activo = (href: string) => (href === '/' || href === '/en' ? ruta === href
       </div>
       <p class="credito">© {new Date().getFullYear()} {sitio.nombre} · {en ? 'Digital edition and development by' : 'Edición digital y desarrollo al cuidado de'} <a href="https://casacapriles.com">Casa Capriles</a>.</p>
     </footer>
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        const boton = e.target.closest('.abrir-menu');
+        const cabecera = document.querySelector('.cabecera');
+        if (!boton && !e.target.closest('.menu a')) return;
+        const abierta = cabecera.classList.toggle('abierta', boton ? undefined : false);
+        cabecera.querySelector('.abrir-menu').setAttribute('aria-expanded', String(abierta));
+      });
+    </script>
     <!-- Cloudflare Web Analytics --><script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c1663d1952744586b3899a210b0a03f3"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>

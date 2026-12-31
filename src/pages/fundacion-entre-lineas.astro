@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base titulo="Fundación Entre Líneas" descripcion="La Fundación Entre Líneas, fundada en 1994, y su boletín mensual gratuito Leer Entre Líneas.">
-  <section class="seccion">
-    <div class="lectura">
-      <p class="etiqueta">Desde 1994</p>
+  <header class="cabeza">
+    <div class="contenedor">
       <h1>Fundación Entre Líneas</h1>
-      <p class="intro"><em>Grandes líneas para una Venezuela mejor</em></p>
-      <hr class="linea" />
+      <p class="intro"><em>Grandes líneas para una Venezuela mejor</em>. Desde 1994.</p>
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="lectura prosa">
       <p>
         María Denisse fundó en 1994, junto a su esposo Luis Felipe Capriles, la <a href="https://venezuelaentrelineas.com" target="_blank" rel="noopener">Fundación Entre Líneas</a>. Su trabajo: producir
         material educativo impreso para los venezolanos, con valores humanos y cristianos, para las familias, los educadores
@@ -40,17 +42,10 @@ import Base from '../layouts/Base.astro';
         organizaciones y 600 personas de toda clase social, política, cultural y religiosa, con cobertura de más de 40 medios
         nacionales e internacionales. El objetivo: sembrar esperanza y reconciliación entre los venezolanos.
       </p>
-      <p class="enlaces">
+      <p class="botones" style="margin-top:36px">
         <a class="boton" href="https://venezuelaentrelineas.com" target="_blank" rel="noopener">Visitar Venezuela Entre Líneas</a>
         <a class="boton secundario" href="https://venezuelaentrelineas.com/leer-entrelineas/" target="_blank" rel="noopener">Ver el boletín Leer Entre Líneas</a>
       </p>
     </div>
   </section>
 </Base>
-
-<style>
-  .enlaces { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  h2 { font-size: 1.45rem; margin-top: 1.6em; }
-  blockquote { margin: 24px 0; padding: 20px 24px; background: var(--blanco); border-left: 3px solid var(--oro); font-family: var(--serif); font-size: 1.1rem; font-style: italic; }
-  cite { display: block; margin-top: 12px; font-style: normal; font-family: var(--sans); font-size: .9rem; color: var(--gris); }
-</style>
