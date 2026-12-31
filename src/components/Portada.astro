@@ -12,6 +12,7 @@ import retrato from '../assets/maria-denisse-jardin.jpg';
 import portadaES from '../assets/portada-es.jpg';
 import portadaEN from '../assets/cover-en.jpg';
 import avila from '../assets/avila.jpg';
+import avilaJardin from '../assets/avila-jardin.jpg';
 
 const { lang = 'es' } = Astro.props;
 const en = lang === 'en';
@@ -27,7 +28,7 @@ const paginaLibro = en ? '/en/book' : '/libro';
 ---
 <Base lang={lang}>
   <section class="hero">
-    <Image src={avila} alt="" widths={[860, 1708]} sizes="100vw" class="fondo" loading="eager" />
+    <Image src={avilaJardin} alt="" widths={[960, 1600, 2340]} sizes="(max-width: 700px) 225vw, 100vw" class="fondo" loading="eager" />
     <div class="hero-texto">
       <h1><span>María Denisse</span> <span class="apellido">Fanianos de Capriles</span></h1>
       <p class="oficio">{en ? 'Journalist, writer and columnist' : 'Periodista, escritora y columnista'}</p>
@@ -59,7 +60,8 @@ const paginaLibro = en ? '/en/book' : '/libro';
     </div>
   </section>
 
-  <section class="avila libro-inicio">
+  <section class="avila">
+    <Image src={avila} alt="" widths={[860, 1708]} sizes="100vw" class="fondo" />
     <div class="contenedor">
       <div class="texto-libro">
         <h2>{libro.titulo}</h2>

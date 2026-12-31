@@ -74,9 +74,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .oficio { font: italic 400 clamp(1.25rem, 1.8vw, 1.55rem)/1.35 var(--serif); color: var(--verde); }
 .hero .intro { max-width: 33em; margin-bottom: 28px; }
 .hero .hero-foto { order: 0; max-width: none; height: auto; min-height: 0; max-height: none; aspect-ratio: 1122 / 1402; object-position: 50% 50%; }
-.hero { --monte: clamp(230px, 30vw, 520px); position: relative; isolation: isolate; overflow: hidden; min-height: 0; background: linear-gradient(#eef0f0, #cfd8e2 45%, #a9b8ca 75%); grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(24px, 5vw, 88px); align-items: end; padding: clamp(32px, 4.5vw, 68px) max(var(--margen), (100vw - var(--ancho)) / 2) clamp(32px, 4vw, 56px); }
-.hero > .fondo { display: block; position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: var(--monte); object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
-.hero-texto { align-self: start; padding: 0 0 calc(var(--monte) * .8 - clamp(32px, 4vw, 56px)); }
+/* La foto se ancla abajo; --cumbre es la altura de la montaña, y el texto queda siempre por encima */
+.hero { --cumbre: 19.8vw; position: relative; isolation: isolate; overflow: hidden; background: #76abee; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(24px, 5vw, 88px); align-items: end; padding: clamp(32px, 4vw, 60px) max(var(--margen), (100vw - var(--ancho)) / 2) clamp(32px, 4vw, 56px); }
+.hero > .fondo { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 16%); }
+.hero-texto { align-self: start; padding: 0 0 calc(var(--cumbre) + 12px - clamp(32px, 4vw, 56px)); }
+.hero .boton.secundario:not(:hover) { background: #ffffffc7; border-color: transparent; }
+.hero .intro { max-width: max(300px, min(33em, 45vw - max(var(--margen), (100vw - var(--ancho)) / 2))); }
 .hero .oficio { color: var(--tinta); }
 .hero .intro { color: var(--tinta); }
 .hero .hero-foto { align-self: center; width: max(210px, min(29vw, 420px, (100svh - 200px) * .8)); border: 8px solid #fff; border-radius: 3px; box-shadow: 0 30px 50px -14px #0f1a30aa; }
@@ -115,11 +118,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .avila .texto-libro p { max-width: 34em; }
 .tapa { align-self: end; }
 .tapa img, .portada { box-shadow: 0 2px 3px #0f1a3055, 0 30px 50px -14px #0f1a30aa; border-radius: 2px 4px 4px 2px; }
-
-/* En el inicio, el libro va sobre verde claro (el Ávila ya está arriba) */
-.libro-inicio { background: var(--salvia); }
-.avila.libro-inicio .contenedor { align-items: center; }
-.avila.libro-inicio .texto-libro { padding-bottom: 0; }
 
 /* Temas */
 .temas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 88px); border-top: 1px solid var(--tinta); }
@@ -239,7 +237,9 @@ cite { display: block; margin-top: 16px; font: 600 1rem var(--sans); color: var(
 }
 @media (max-width: 700px) {
   .hero h1 { font-size: clamp(2.7rem, 13vw, 4.6rem); }
-  .hero { --monte: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 170px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 48vw; }
+  .hero .intro { max-width: none; }
+  .hero > .fondo { width: 225%; left: 0; }
   .hero-texto { display: contents; }
   .hero h1, .hero .oficio { order: -2; }
   .hero .hero-foto { order: -1; align-self: center; width: min(62vw, 270px); margin: 6px 0 28px; }
